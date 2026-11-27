@@ -7,7 +7,7 @@ Roguelike "One Page Dungeon: Lair of the Skull" on [Pyxel](https://github.com/ki
 ```bash
 pip install -r requirements.txt  # pyxel>=2.9.5
 python3 main.py                   # 256x192 window, requires a display
-python3 -m unittest discover -s tests   # 51 headless tests (pyxel stubbed)
+python3 -m unittest discover -s tests   # 67 headless tests (pyxel stubbed)
 python3 -m py_compile main.py      # quick syntax check
 ```
 
@@ -18,11 +18,11 @@ No lint or typecheck configured.
 - `main.py` — `App` class: all game logic (`update_*`, `draw_*`, `resolve_room_entry`, `player_attack`/`use_skill`/`_deal_damage`/`enemy_turn`, `descend_floor`, `grant_pending_skills`). `GameState` has 18 string states (TITLE, NEWGAME, MULTIPLAYER, CLASS_SELECT, DIFFICULTY, EXPLORE, COMBAT, BOSS_COMBAT, INVENTORY, MAP, SAVE_LOAD, HIGHSCORES, SETTINGS, LEVEL_UP, SHOP, UPGRADES, GAME_OVER, VICTORY).
 - `data/game_data.py` — all content tables (MONSTERS, FEATURES incl. shops+stairs, TREASURES, ITEMS, SHOPS, BOSS_DATA, DIFFICULTY, XP_TABLE, CLASSES, FINAL_FLOOR=5). **Edit content here, not in logic.**
 - `entities/` — `player.py` (`Player(char_class)`, statuses, skills/cooldowns), `room.py` (lazy `generate_content(difficulty, floor)`, feature roll 1–12), `boss.py`
-- `systems/` — `sound.py` (IDs 0–14), `save_load.py` (slot save/load + highscores + runs), `particles.py` (400 cap), `status.py` (poison/bleed/burn/stun/curse/bless), `skills.py` (4 skills, keys 4–7, unlock Lv 2–5 or tomes), `meta.py` (Soul Fragments/victories + 5 upgrades, `dungeon_meta.json`), `net.py` (P2P Link: pos/room/boss/victory/chat msgs), `daily.py`, `validate.py` (runs at import), `anticheat.py` (HostGuard rate/pos/damage)
+- `systems/` — `sound.py` (IDs 0–14), `save_load.py` (slot save/load + highscores + runs), `particles.py` (400 cap), `status.py` (poison/bleed/burn/stun/curse/bless), `skills.py` (4 skills, keys 4–7, unlock Lv 2–5 or tomes), `meta.py` (Soul Fragments/victories + 5 upgrades, `dungeon_meta.json`), `net.py` (P2P Link: pos/room/boss/victory/chat msgs), `daily.py`, `validate.py` (runs at import), `anticheat.py` (HostGuard rate/pos/damage), `events.py` (event bus)
 - `config.py` — screen/grid/files/MP port constants; use instead of literals
-- `ui/hud.py` — all rendering; `main.py` delegates draws to it
+- `ui/` — `hud.py` (all rendering), `sprites.py` (sprite mappings); `main.py` delegates draws to HUD
 - `tests/test_game.py` — unittest suite with `pyxel` stub (no display needed); `fresh_app()` builds `App` without `__init__`
-- `dungeon_game.py` — legacy prototype, ignore; `scenes/` — empty, unused
+- `dungeon_game.py` — legacy prototype, ignore
 
 ## Gotchas
 

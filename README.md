@@ -111,8 +111,8 @@ New Game → Multiplayer: one side Hosts (port 8931, many partners can join mid-
 
 ### Room contents (rolled on first entry)
 - 9 monsters (Jesters → Champions; scale with difficulty/floor)
-- 12 features (traps, fountains, shrines, Merchant / Black Market shops, stairs)
-- 11 treasures (gold, elixirs, stat potions, XP scrolls)
+- 12 features (traps, fountains, shrines, Merchant / Black Market / Enchanter shops, stairs)
+- 12 treasures (gold, elixirs, stat potions, XP scrolls, Mysterious Egg)
 
 ### Boss: The King's Skull (3 phases)
 1. Charging Bite, Hollow Scream, Third Eye Ray
@@ -122,17 +122,20 @@ New Game → Multiplayer: one side Hosts (port 8931, many partners can join mid-
 ## Project Structure
 
 ```
-├── main.py              # Entry point; App state machine (16 states), combat, saves
+├── main.py              # Entry point; App state machine (18 states), combat, saves
 ├── data/game_data.py    # All content tables (monsters, features, treasures, items, shops, boss, difficulty, XP, classes)
 ├── entities/            # player.py (class/stats/status/skills), room.py (lazy gen), boss.py
-├── systems/             # sound.py, save_load.py, particles.py, status.py, skills.py, meta.py
-├── ui/hud.py            # All rendering
+├── systems/             # sound.py, save_load.py, particles.py, status.py, skills.py, meta.py, anticheat.py, daily.py, net.py, events.py, validate.py
+├── ui/                  # hud.py (all rendering), sprites.py (sprite mappings)
 ├── tests/test_game.py   # 51 headless unittests (pyxel stubbed)
 ├── dungeon_game.py      # Legacy prototype, ignored
 ├── FEATURES.md          # Roadmap
+├── config.py            # Screen/grid/MP port constants
+├── requirements.txt     # pyxel>=2.9.5
+└── .gitignore           # Ignores save files, meta, highscores, runs, auto-save
 ```
 
-Saves: `dungeon_save_0/1/2.json`; highscores: `dungeon_highscores.json`; meta: `dungeon_meta.json` (all gitignored).
+Saves: `dungeon_save_0/1/2.json`; highscores: `dungeon_highscores.json`; meta: `dungeon_meta.json`; runs: `dungeon_runs.json`; auto-save: `dungeon_auto.json` (all gitignored).
 
 ## Tests
 
